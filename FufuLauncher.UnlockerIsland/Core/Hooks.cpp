@@ -275,40 +275,6 @@ int32_t WINAPI hk_GetFrameCount()
 {
     UpdateTitleWatermark();
 
-    if (g_ShouldShowDialog.load())
-    {
-        g_ShouldShowDialog.store(false);
-        std::lock_guard<std::mutex> lock(g_DialogMutex);
-
-        auto fnStringNew = (FnStringNew)p_StringNew.load();
-        auto fnShowDialog = (FnShowDialog)p_ShowDialog.load();
-
-        bool dialogSuccess = false;
-
-        if (fnStringNew != nullptr && fnShowDialog != nullptr &&
-            !IsBadReadPtr((void*)fnStringNew, 1) &&
-            !IsBadReadPtr((void*)fnShowDialog, 1))
-        {
-            SafeInvoke([&]
-            {
-                __int64 strMsg = fnStringNew(g_DialogText.c_str());
-                __int64 strOk = fnStringNew("\xE7\xA1\xAE\xE8\xAE\xA4");
-                __int64 strNo = fnStringNew("\xE5\x8F\x96\xE6\xB6\x88");
-
-                if (strMsg && strOk && strNo)
-                {
-                    fnShowDialog(strMsg, strOk, strNo, 0, 0);
-                    dialogSuccess = true;
-                }
-            });
-        }
-
-        if (!dialogSuccess)
-        {
-            g_StopDialogPolling.store(true);
-        }
-    }
-
     auto orig = (tGetFrameCount)o_GetFrameCount.load();
     if (!orig) return 60;
     int32_t ret = 60;

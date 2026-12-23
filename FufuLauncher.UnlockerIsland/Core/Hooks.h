@@ -6,8 +6,6 @@ Licensed under the AGPL-3.0 License.
 
 #include <atomic>
 
-extern std::atomic<bool> g_StopDialogPolling;
-
 namespace Hooks
 {
     bool Init();

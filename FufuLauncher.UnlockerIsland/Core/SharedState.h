@@ -103,7 +103,3 @@ struct SafeFogBuffer
     uint8_t padding[16];
 };
 
-extern std::atomic<bool> g_ShouldShowDialog;
-extern std::string g_DialogText;
-extern std::mutex g_DialogMutex;
-extern std::atomic<bool> g_StopDialogPolling;
