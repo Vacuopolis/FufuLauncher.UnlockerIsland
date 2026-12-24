@@ -280,7 +280,11 @@ int32_t WINAPI hk_GetFrameCount()
     int32_t ret = 60;
     SafeInvoke([&] { ret = orig(); });
 
-    if (!Config::Get().enable_fps_clamp) return ret;
+    auto& cfg = Config::Get();
+    if (cfg.enable_fps_override)
+        return cfg.selected_fps;
+
+    if (!cfg.enable_fps_clamp) return ret;
 
     if (ret >= 60) return 60;
     if (ret >= 45) return 45;
